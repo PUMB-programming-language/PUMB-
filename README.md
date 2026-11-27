@@ -147,28 +147,6 @@ Pump Plus — интерпретируемый язык. Файл `pump.js` де
 
 Формулы (`score + 1`, `len(tasks)`, значения в `{}`) пока считает движок JavaScript. Как заменить это своим компилятором, описано в [`docs/COMPILER.md`](docs/COMPILER.md), а рабочий мини-пример лежит в `examples/compiler-demo.js`.
 
-## Структура репозитория
-```
-pump-plus/
-├── index.html          онлайн-редактор (весь в одном файле)
-├── pump.js             интерпретатор языка
-├── website/            сайт о Pump Plus, написанный на Pump Plus
-│   ├── index.html
-│   └── app.pump
-├── site/               шаблон сайта
-│   ├── index.html
-│   └── app.pump
-├── examples/           примеры
-│   ├── counter.pump    счётчик
-│   ├── todo.pump       список дел с сохранением
-│   ├── pages.pump      сайт из нескольких страниц
-│   └── compiler-demo.js  мини-компилятор формул (запуск: node)
-├── docs/
-│   ├── LANGUAGE.md     справка по языку
-│   └── COMPILER.md     как сделать свой компилятор
-├── CHANGELOG.md
-├── LICENSE
-└── README.md
 ```
 
 ## Публикация на GitHub Pages
