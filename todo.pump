@@ -1,0 +1,23 @@
+# Pump Plus 21.21.2 — список дел
+set tasks = []
+set draft = ""
+keep tasks
+h "Список дел"
+row
+  input draft "Что сделать?"
+  button "Добавить"
+    if len(draft) == 0
+      return
+    end
+    push(tasks, draft)
+    set draft = ""
+  end
+end
+each t in tasks
+  row
+    text "{i}. {t}"
+    button "✕"
+      remove(tasks, t)
+    end
+  end
+end

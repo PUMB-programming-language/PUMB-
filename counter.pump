@@ -1,0 +1,9 @@
+# Pump Plus 21.21.2 — счётчик
+set score = 0
+keep score
+h "Счётчик"
+text "Счёт: {score}"
+style "font-size:24px;color:#6c3df4"
+button "+1"
+  set score = score + 1
+end

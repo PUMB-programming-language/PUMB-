@@ -1,0 +1,171 @@
+# Pump Plus 21.21.2 — сайт о языке Pump Plus (написан на Pump Plus)
+title "Pump Plus — язык для сайтов"
+set clicks = 0
+set who = ""
+set dice = 0
+set tasks = []
+set draft = ""
+set sel = "👆 Нажми на вопрос, чтобы увидеть ответ."
+keep clicks, tasks
+set features = ["Простой синтаксис: команда и значение", "Не нужны HTML, CSS и JavaScript для простых сайтов", "Сайт запускается прямо в браузере, без установки", "Есть страницы, кнопки, списки, таймеры и сохранение данных", "Открытый код под лицензией MIT"]
+set steps = ["1️⃣ Ты пишешь программу в файле с расширением .pump", "2️⃣ Интерпретатор (файл pump.js) читает её строка за строкой", "3️⃣ Он создаёт на странице заголовки, кнопки и поля ввода", "4️⃣ Когда ты нажимаешь кнопку, значения на экране обновляются сами"]
+set howto = ["1. Создай репозиторий на GitHub и загрузи файлы Pump Plus", "2. Положи свою программу в файл app.pump", "3. Открой Settings → Pages и выбери ветку main", "4. Через минуту сайт будет доступен по ссылке"]
+set faqs = [{q:"Это настоящий язык программирования?", a:"Да. В нём есть переменные, условия, циклы, функции, списки и таблицы. Язык небольшой и молодой, но на нём уже можно писать настоящие мини-приложения."}, {q:"На чём написан интерпретатор?", a:"На JavaScript. Браузер понимает только его, поэтому язык для сайтов нужно один раз «объяснить» браузеру. Сам язык — Pump Plus."}, {q:"Нужно ли знать HTML?", a:"Нет. Для простых сайтов HTML не нужен."}, {q:"Где сохраняются данные?", a:"Команда keep запоминает переменную в браузере на этом устройстве. Другим людям твои данные не видны."}, {q:"Можно ли делать игры?", a:"Простые — да: кликеры, викторины, списки. Холст и анимации в планах."}, {q:"Это бесплатно?", a:"Да. Лицензия MIT позволяет использовать Pump Plus в своих проектах."}]
+set versions = [{n:"0.1", d:"первая версия: заголовки, кнопки, переменные"}, {n:"0.2", d:"списки, цикл each, elif, сохранение keep"}, {n:"21.21.1", d:"страницы, таймеры, модули, таблицы, формат .pump"}, {n:"21.21.2", d:"новая консоль, команды log stop skip toggle add table, подсказки при опечатках"}]
+set roadmap = ["Холст, звуки и анимации", "Подсветка кода в редакторе", "Понятные сообщения об ошибках", "Больше примеров и уроков"]
+fn code c
+  text c
+  style "font-family:monospace;white-space:pre-wrap;background:#eee;color:#222;padding:10px;border-radius:8px"
+end
+h "⚡ Pump Plus"
+text "Язык программирования для сайтов · версия 21.21.2"
+style "opacity:.7"
+row
+  button "🏠 Главная"
+    go "home"
+  end
+  button "📖 Что это"
+    go "what"
+  end
+  button "✍️ Синтаксис"
+    go "syntax"
+  end
+  button "🎮 Попробовать"
+    go "demo"
+  end
+  button "🚀 Установка"
+    go "install"
+  end
+  button "❓ Вопросы"
+    go "faq"
+  end
+  button "ℹ️ О проекте"
+    go "about"
+  end
+end
+page "home"
+  h "Добро пожаловать!"
+  text "Pump Plus — простой язык программирования для сайтов. Ты пишешь короткие команды, а браузер сразу показывает результат."
+  text "Этот сайт целиком написан на Pump Plus: его исходный код — один файл app.pump."
+  h "Почему Pump Plus?"
+  each f in features
+    text "✅ {f}"
+  end
+  row
+    button "Что такое Pump Plus?"
+      go "what"
+    end
+    button "Попробовать самой"
+      go "demo"
+    end
+  end
+end
+page "what"
+  h "Что такое Pump Plus?"
+  text "Язык программирования — это набор правил, по которым человек объясняет компьютеру, что делать. Pump Plus — такой язык, придуманный для простых сайтов."
+  text "Программа на Pump Plus — обычный текстовый файл .pump. Каждая строка — команда: показать заголовок, создать кнопку, запомнить число."
+  h "Как это работает"
+  each s in steps
+    text "{s}"
+  end
+  h "Из чего состоит язык"
+  text "Переменные · условия · циклы · функции · списки · таблицы · страницы · таймеры · сохранение данных в браузере."
+  h "Pump Plus и HTML"
+  text "HTML описывает, как страница выглядит. Pump Plus описывает, что она делает. Кнопка со счётчиком — это всего четыре строки:"
+  code("set score = 0\nbutton \"+1\"\n  set score = score + 1\nend\ntext \"Счёт: {score}\"")
+  h "Честно о возможностях"
+  text "Pump Plus — ранняя версия (alpha). Сложные сайты пока удобнее писать на обычном HTML. Pump Plus хорош для простых сайтов, обучения и экспериментов."
+end
+page "syntax"
+  h "Как писать на Pump Plus"
+  text "Блоки закрываются словом end, комментарий начинается с #."
+  h "Переменные"
+  code("set name = \"Гость\"\nset count = 10\nset items = [1, 2, 3]\nkeep count")
+  text "keep запоминает значение в браузере."
+  h "Экран"
+  code("h \"Заголовок\"\ntext \"Привет, {name}!\"\ninput name \"Твоё имя\"\nbutton \"Нажми\"\n  say \"Привет!\"\nend")
+  h "Условия"
+  code("if score > 10\n  say \"много\"\nelif score > 5\n  say \"средне\"\nelse\n  say \"мало\"\nend")
+  h "Циклы"
+  code("repeat 3\n  say \"Строка {i}\"\nend\n\neach t in tasks\n  text \"{i}. {t}\"\nend")
+  h "Функции"
+  code("fn double x\n  return x * 2\nend\nsay \"{double(21)}\"")
+  h "Страницы"
+  code("page \"home\"\n  h \"Привет\"\nend\nbutton \"Дальше\"\n  go \"about\"\nend")
+  h "Таблицы и удобные команды"
+  code("table people\nlog \"только в консоль\"\ntoggle done\nadd 1 to score\nadd \"молоко\" to items\nstop\nskip")
+  text "table показывает список таблиц, add добавляет в список или прибавляет к числу, toggle переключает да/нет, stop и skip управляют циклами."
+end
+page "demo"
+  h "Попробуй сама"
+  text "Всё на этой странице — живая программа на Pump Plus."
+  h "1. Счётчик (сохраняется!)"
+  text "Кликов: {clicks}"
+  style "font-size:28px;color:#6c3df4"
+  row
+    button "Клик!"
+      set clicks = clicks + 1
+    end
+    button "Сбросить"
+      set clicks = 0
+    end
+  end
+  text "Закрой страницу и вернись — число останется."
+  h "2. Приветствие"
+  input who "Как тебя зовут?"
+  text "Привет, {who or 'друг'}! 👋"
+  h "3. Кубик"
+  button "🎲 Бросить"
+    set dice = random(6) + 1
+  end
+  text "Выпало: {dice}"
+  h "4. Список дел"
+  row
+    input draft "Что сделать?"
+    button "Добавить"
+      if len(draft) == 0
+        return
+      end
+      push(tasks, draft)
+      set draft = ""
+    end
+  end
+  each t in tasks
+    row
+      text "{i}. {t}"
+      button "✕"
+        remove(tasks, t)
+      end
+    end
+  end
+  text "Всего дел: {len(tasks)}"
+end
+page "install"
+  h "Как опубликовать свой сайт"
+  each s in howto
+    text "{s}"
+  end
+  text "Страница сайта подключает язык двумя строками:"
+  code("<script src=\"pump.js\"></script>\n<script type=\"text/pump\" src=\"app.pump\"></script>")
+  text "Или нажми «Скачать сайт» в редакторе — получишь один готовый файл."
+end
+page "faq"
+  h "Частые вопросы"
+  each f in faqs
+    button "{f.q}"
+      set sel = f.a
+    end
+  end
+  text "{sel}"
+  style "margin-top:12px;padding:10px;border-radius:8px;background:#6c3df422"
+end
+page "about"
+  h "О проекте"
+  text "Pump Plus придуман как простой язык для сайтов. Версия 21.21.2, ранняя (alpha), лицензия MIT."
+  h "История версий"
+  table versions
+  h "Что дальше"
+  each x in roadmap
+    text "🔜 {x}"
+  end
+end

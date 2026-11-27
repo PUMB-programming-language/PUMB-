@@ -1,0 +1,31 @@
+# Pump Plus 21.21.2 — сайт из страниц
+title "Мой сайт"
+row
+  button "Главная"
+    go "home"
+  end
+  button "Обо мне"
+    go "about"
+  end
+  button "Игра"
+    go "game"
+  end
+end
+set clicks = 0
+keep clicks
+page "home"
+  h "Добро пожаловать!"
+  text "Этот сайт написан на Pump Plus."
+end
+page "about"
+  h "Обо мне"
+  set me = {name: "Гость", hobby: "программирование"}
+  text "Меня зовут {me.name}, люблю {me.hobby}."
+end
+page "game"
+  h "Кликер"
+  text "Кликов: {clicks}"
+  button "Клик!"
+    set clicks = clicks + 1
+  end
+end
